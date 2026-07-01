@@ -132,16 +132,16 @@ class Player(pygame.sprite.Sprite):
             
         elif self.weapon_type == WeaponType.TRIPLE:
             bullet1 = Bullet(self.rect.centerx, self.rect.top, damage=self.bullet_damage)
-            bullet2 = Bullet(self.rect.centerx - 15, self.rect.top + 5, damage=self.bullet_damage)
-            bullet2.speed_x = -1
-            bullet3 = Bullet(self.rect.centerx + 15, self.rect.top + 5, damage=self.bullet_damage)
-            bullet3.speed_x = 1
+            bullet2 = Bullet(self.rect.centerx - 15, self.rect.top + 5,
+                            velocity=(-1, -BULLET_SPEED), damage=self.bullet_damage)
+            bullet3 = Bullet(self.rect.centerx + 15, self.rect.top + 5,
+                            velocity=(1, -BULLET_SPEED), damage=self.bullet_damage)
             bullets.extend([bullet1, bullet2, bullet3])
             
         elif self.weapon_type == WeaponType.SPREAD:
             for i in range(-2, 3):
-                bullet = Bullet(self.rect.centerx + i * 10, self.rect.top, damage=self.bullet_damage)
-                bullet.speed_x = i * 0.5
+                bullet = Bullet(self.rect.centerx + i * 10, self.rect.top,
+                               velocity=(i * 0.5, -BULLET_SPEED), damage=self.bullet_damage)
                 bullets.append(bullet)
                 
         # Play shoot sound
@@ -154,7 +154,7 @@ class Player(pygame.sprite.Sprite):
             
         return bullets
         
-    def damage(self, amount):
+    def take_damage(self, amount):
         if self.shield or self.protected:
             return False
             

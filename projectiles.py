@@ -61,6 +61,9 @@ class Projectile(pygame.sprite.Sprite):
         self.lifetime -= 1
         if self.lifetime <= 0 or self.is_offscreen():
             self.kill()
+
+    def draw(self, screen):
+        screen.blit(self.image, self.rect)
     
     def apply_homing(self):
         if self.target and hasattr(self.target, 'rect'):
@@ -220,8 +223,8 @@ class RocketMissile(Projectile):
         enemies = sprite_groups.get_group("enemies")
         for enemy in enemies:
             if distance(self.rect.center, enemy.rect.center) <= self.explosion_radius:
-                if hasattr(enemy, 'damage'):
-                    enemy.damage(self.damage)
+                if hasattr(enemy, 'take_damage'):
+                    enemy.take_damage(self.damage)
 
 class WeaponSystem:
     def __init__(self, owner):

@@ -244,7 +244,7 @@ class Enemy(pygame.sprite.Sprite):
                 # Kamikaze enemies are destroyed when they leave screen
                 self.kill()
                 
-    def damage(self, amount):
+    def take_damage(self, amount):
         self.health -= amount
         self.hit_flash = True
         self.hit_flash_timer = pygame.time.get_ticks()
@@ -499,7 +499,7 @@ class Boss(pygame.sprite.Sprite):
         if self.hit_flash and now - self.hit_flash_timer > 150:
             self.hit_flash = False
             
-    def damage(self, amount):
+    def take_damage(self, amount):
         self.health -= amount
         self.hit_flash = True
         self.hit_flash_timer = pygame.time.get_ticks()
