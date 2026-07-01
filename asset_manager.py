@@ -43,7 +43,7 @@ class AssetManager:
             self.create_placeholder_image(name)
             return False
     
-    def create_placeholder_image(self, name: str):
+    def create_placeholder_image(self, name: str) -> pygame.Surface:
         if name == "player":
             self.images[name] = self.create_ship_image(50, 40, GREEN)
         elif name == "bullet":
@@ -60,6 +60,7 @@ class AssetManager:
             self.images[name] = self.create_background_image()
         else:
             self.images[name] = self.create_generic_placeholder(32, 32)
+        return self.images[name]
     
     def create_ship_image(self, width: int, height: int, color: Tuple[int, int, int]) -> pygame.Surface:
         surface = pygame.Surface((width, height), pygame.SRCALPHA)

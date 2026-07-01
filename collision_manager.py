@@ -97,7 +97,7 @@ class CollisionManager:
             for bullet in bullet_list:
                 # Apply damage
                 damage = getattr(bullet, 'damage', 1)
-                if enemy.damage(damage):
+                if enemy.take_damage(damage):
                     # Enemy killed
                     result['killed'].append(enemy)
                     result['score'] += enemy.score_value
@@ -155,7 +155,7 @@ class CollisionManager:
             for bullet in bullet_list:
                 # Apply damage
                 damage = getattr(bullet, 'damage', 1)
-                if boss.damage(damage):
+                if boss.take_damage(damage):
                     # Boss killed
                     result['killed'].append(boss)
                     result['score'] += boss.get_score_value()
@@ -216,7 +216,7 @@ class CollisionManager:
         for bullet in hits:
             if not player.shield and not player.protected:
                 damage = getattr(bullet, 'damage', 10)
-                if player.damage(damage):
+                if player.take_damage(damage):
                     result['damaged'] = True
                     
                 # Create hit effect
@@ -257,7 +257,7 @@ class CollisionManager:
         for enemy in hits:
             if not player.shield and not player.protected:
                 damage = 25  # Collision damage
-                if player.damage(damage):
+                if player.take_damage(damage):
                     result['damaged'] = True
                     
             # Create explosion effect
